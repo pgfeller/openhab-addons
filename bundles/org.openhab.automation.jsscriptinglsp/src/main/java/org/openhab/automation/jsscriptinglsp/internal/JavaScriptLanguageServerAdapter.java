@@ -17,10 +17,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import javax.ws.rs.core.SecurityContext;
+
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
-import org.eclipse.jetty.ee10.websocket.server.JettyServerUpgradeRequest;
-import org.eclipse.jetty.ee10.websocket.server.JettyServerUpgradeResponse;
+import org.eclipse.jetty.websocket.servlet.ServletUpgradeRequest;
+import org.eclipse.jetty.websocket.servlet.ServletUpgradeResponse;
 import org.openhab.core.automation.module.script.ScriptEngineManager;
 import org.openhab.core.config.core.ConfigurableService;
 import org.openhab.core.io.websocket.WebSocketAdapter;
@@ -30,8 +32,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
-
-import jakarta.ws.rs.core.SecurityContext;
 
 /**
  * Registers the JavaScript language-server endpoint with openHAB's authenticated WebSocket service.
@@ -83,8 +83,8 @@ public class JavaScriptLanguageServerAdapter implements WebSocketAdapter {
     }
 
     @Override
-    public synchronized @Nullable Object createWebSocket(JettyServerUpgradeRequest servletUpgradeRequest,
-            JettyServerUpgradeResponse servletUpgradeResponse, SecurityContext securityContext) {
+    public synchronized @Nullable Object createWebSocket(ServletUpgradeRequest servletUpgradeRequest,
+            ServletUpgradeResponse servletUpgradeResponse, SecurityContext securityContext) {
         if (!enabled) {
             return null;
         }

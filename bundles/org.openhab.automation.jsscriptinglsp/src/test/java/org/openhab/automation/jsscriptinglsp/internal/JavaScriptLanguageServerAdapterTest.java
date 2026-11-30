@@ -18,13 +18,13 @@ import static org.mockito.Mockito.verify;
 
 import java.util.Map;
 
-import org.eclipse.jetty.ee10.websocket.server.JettyServerUpgradeRequest;
-import org.eclipse.jetty.ee10.websocket.server.JettyServerUpgradeResponse;
+import javax.ws.rs.core.SecurityContext;
+
 import org.eclipse.jetty.websocket.api.Session;
+import org.eclipse.jetty.websocket.servlet.ServletUpgradeRequest;
+import org.eclipse.jetty.websocket.servlet.ServletUpgradeResponse;
 import org.junit.jupiter.api.Test;
 import org.openhab.core.automation.module.script.ScriptEngineManager;
-
-import jakarta.ws.rs.core.SecurityContext;
 
 /**
  * @author Patrik Gfeller - Initial contribution
@@ -35,14 +35,14 @@ class JavaScriptLanguageServerAdapterTest {
         ScriptEngineManager scriptEngineManager = mock(ScriptEngineManager.class);
         JavaScriptLanguageServerAdapter adapter = new JavaScriptLanguageServerAdapter(scriptEngineManager,
                 Map.of("enabled", true));
-        Object socket = adapter.createWebSocket(mock(JettyServerUpgradeRequest.class),
-                mock(JettyServerUpgradeResponse.class), mock(SecurityContext.class));
+        Object socket = adapter.createWebSocket(mock(ServletUpgradeRequest.class), mock(ServletUpgradeResponse.class),
+                mock(SecurityContext.class));
         assertNotNull(socket);
 
         adapter.modified(Map.of("enabled", false));
 
         Session session = mock(Session.class);
-        ((JavaScriptLspWebSocket) socket).onOpen(session);
+        ((JavaScriptLspWebSocket) socket).onWebSocketConnect(session);
 
         verify(session).close();
     }

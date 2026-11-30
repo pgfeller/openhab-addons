@@ -16,12 +16,12 @@ import java.util.function.Consumer;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
-import org.eclipse.jetty.websocket.api.Callback;
 import org.eclipse.jetty.websocket.api.Session;
+import org.eclipse.jetty.websocket.api.WriteCallback;
 import org.eclipse.jetty.websocket.api.annotations.OnWebSocketClose;
+import org.eclipse.jetty.websocket.api.annotations.OnWebSocketConnect;
 import org.eclipse.jetty.websocket.api.annotations.OnWebSocketError;
 import org.eclipse.jetty.websocket.api.annotations.OnWebSocketMessage;
-import org.eclipse.jetty.websocket.api.annotations.OnWebSocketOpen;
 import org.eclipse.jetty.websocket.api.annotations.WebSocket;
 import org.eclipse.lsp4j.jsonrpc.Endpoint;
 import org.eclipse.lsp4j.jsonrpc.Launcher;
@@ -61,8 +61,8 @@ public class JavaScriptLspWebSocket {
         this.closeHandler = closeHandler;
     }
 
-    @OnWebSocketOpen
-    public void onOpen(Session session) {
+    @OnWebSocketConnect
+    public void onWebSocketConnect(Session session) {
         synchronized (this) {
             if (!released) {
                 openConnection(session);
@@ -132,14 +132,14 @@ public class JavaScriptLspWebSocket {
             return;
         }
 
-        activeSession.sendText(message, new Callback() {
+        activeSession.getRemote().sendString(message, new WriteCallback() {
             @Override
-            public void succeed() {
+            public void writeSuccess() {
             }
 
             @Override
             @NonNullByDefault({})
-            public void fail(Throwable failure) {
+            public void writeFailed(Throwable failure) {
                 logger.debug("Failed to send JavaScript LSP WebSocket message", failure);
             }
         });
