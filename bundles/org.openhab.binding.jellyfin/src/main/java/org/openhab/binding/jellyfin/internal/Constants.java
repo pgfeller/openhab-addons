@@ -84,6 +84,12 @@ public class Constants {
     public static final String MEDIA_QUALITY_CHANNEL = "media-quality";
     public static final String MEDIA_AUDIO_TRACK_CHANNEL = "media-audio-track";
     public static final String MEDIA_SUBTITLE_CHANNEL = "media-subtitle";
+
+    /** Channel for the currently active Jellyfin user name on a client device. */
+    public static final String CLIENT_USER_CHANNEL = "user";
+
+    /** Channel for the currently active Jellyfin user ID on a client device. */
+    public static final String CLIENT_USER_ID_CHANNEL = "user-id";
     // Discovery
     public static final int DISCOVERY_RESULT_TTL_SEC = 600;
 

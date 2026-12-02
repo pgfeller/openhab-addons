@@ -41,6 +41,8 @@
 			<channel id="media-quality" typeId="media-quality-channel"/>
 			<channel id="media-audio-track" typeId="media-audio-track-channel"/>
 			<channel id="media-subtitle" typeId="media-subtitle-channel"/>
+			<channel id="user" typeId="client-user-channel"/>
+			<channel id="user-id" typeId="client-user-id-channel"/>
 		</channels>
 		<representation-property>serialNumber</representation-property>
 		<config-description>

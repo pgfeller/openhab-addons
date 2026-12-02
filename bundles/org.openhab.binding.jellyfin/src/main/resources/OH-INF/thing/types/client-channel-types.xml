@@ -347,4 +347,24 @@
 		</tags>
 		<state readOnly="true"/>
 	</channel-type>
+	<channel-type id="client-user-channel">
+		<item-type>String</item-type>
+		<label>User</label>
+		<description>Currently active Jellyfin user name on this client device.</description>
+		<tags>
+			<point>Status</point>
+			<property>Info</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
+	<channel-type id="client-user-id-channel">
+		<item-type>String</item-type>
+		<label>User ID</label>
+		<description>Currently active Jellyfin user ID on this client device.</description>
+		<tags>
+			<point>Status</point>
+			<property>Info</property>
+		</tags>
+		<state readOnly="true"/>
+	</channel-type>
 </thing:thing-descriptions>

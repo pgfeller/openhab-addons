@@ -15,6 +15,7 @@ package org.openhab.binding.jellyfin.internal.util.client;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
@@ -141,6 +142,15 @@ public final class ClientStateUpdater {
             states.put(Constants.MEDIA_SUBTITLE_CHANNEL, UnDefType.NULL);
             states.put(Constants.MEDIA_REPEAT_CHANNEL, UnDefType.NULL);
         }
+
+        // User identity channels derived from the primary session
+        UUID userId = session.getUserId();
+        states.put(Constants.CLIENT_USER_ID_CHANNEL,
+                userId != null ? new StringType(userId.toString()) : UnDefType.NULL);
+
+        String userName = session.getUserName();
+        states.put(Constants.CLIENT_USER_CHANNEL,
+                userName != null && !userName.isBlank() ? new StringType(userName) : UnDefType.NULL);
         // Shuffle and quality are write-only (not exposed in Jellyfin session data)
         states.put(Constants.MEDIA_SHUFFLE_CHANNEL, UnDefType.NULL);
         states.put(Constants.MEDIA_QUALITY_CHANNEL, UnDefType.NULL);
@@ -173,6 +183,9 @@ public final class ClientStateUpdater {
         states.put(Constants.PLAYING_ITEM_EPISODE_CHANNEL, UnDefType.NULL);
         states.put(Constants.PLAYING_ITEM_GENRES_CHANNEL, UnDefType.NULL);
         states.put(Constants.PLAYING_ITEM_TYPE_CHANNEL, UnDefType.NULL);
+        // User identity channels
+        states.put(Constants.CLIENT_USER_CHANNEL, UnDefType.NULL);
+        states.put(Constants.CLIENT_USER_ID_CHANNEL, UnDefType.NULL);
         // Stop channel (Switch type, command-only)
         states.put(Constants.MEDIA_STOP_CHANNEL, UnDefType.NULL);
         // Phase 11: Extended media controls (command-only)
