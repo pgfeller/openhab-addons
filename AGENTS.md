@@ -10,6 +10,13 @@ More specific instructions take precedence over conflicting broader instructions
 Before modifying code, inspect the surrounding implementation, existing tests, applicable documentation, and established repository patterns.
 Follow those patterns unless there is a concrete reason to deviate.
 
+## Fork-Only Development Guide
+
+`DOCKER-DEVELOPMENT.md` and this section are specific to the `pgfeller/openhab-addons` fork.
+Use the guide for isolated binding development, but never include it, this section, or their fork-only commits in changes submitted to `openhab/openhab-addons`.
+Create upstream pull request branches from a clean upstream base and selectively apply only intended upstream changes.
+Before opening or updating an upstream pull request, inspect its complete diff and commit history against the upstream base for fork-only content.
+
 ## Repository Overview
 
 This repository contains add-ons for openHAB.
