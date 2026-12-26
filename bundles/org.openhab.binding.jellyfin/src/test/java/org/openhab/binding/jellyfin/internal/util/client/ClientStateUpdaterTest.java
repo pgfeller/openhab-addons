@@ -54,9 +54,29 @@ class ClientStateUpdaterTest {
     void calculateChannelStatesReturnsNullStatesWhenSessionMissing() {
         Map<String, State> states = ClientStateUpdater.calculateChannelStates(null);
 
-        // 18 channels: 10 read-only status + 1 media-control + 1 media-stop + 6 extended controls
-        assertEquals(18, states.size());
+        assertEquals(20, states.size());
         states.forEach((id, state) -> assertEquals(UnDefType.NULL, state, "Expected NULL for channel " + id));
+    }
+
+    @Test
+    void calculateChannelStatesUpdatesSessionUserWithoutPlayback() {
+        UUID userId = UUID.fromString("11111111-2222-3333-4444-555555555555");
+        SessionInfoDto session = new SessionInfoDto();
+        session.setUserName("John");
+        session.setUserId(userId);
+
+        Map<String, State> states = ClientStateUpdater.calculateChannelStates(session);
+        assertEquals(new StringType("John"), states.get(Constants.USER_CHANNEL));
+        assertEquals(new StringType(userId.toString()), states.get(Constants.USER_ID_CHANNEL));
+
+        session.setUserName("Jane");
+        session.setUserId(null);
+        states = ClientStateUpdater.calculateChannelStates(session);
+        assertEquals(new StringType("Jane"), states.get(Constants.USER_CHANNEL));
+        assertEquals(UnDefType.NULL, states.get(Constants.USER_ID_CHANNEL));
+
+        session.setUserName(" ");
+        assertEquals(UnDefType.NULL, ClientStateUpdater.calculateChannelStates(session).get(Constants.USER_CHANNEL));
     }
 
     @Test

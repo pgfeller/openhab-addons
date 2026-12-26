@@ -125,6 +125,8 @@ When enabled, a dynamic `Image` channel is created automatically with the channe
 | -------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
 | send-notification          | String      | Display message in client                                                                                       |
 | media-control              | Player      | Control media playback: play, pause, next, previous, fast-forward, rewind (standard openHAB Player channel)     |
+| user                       | String      | Name of the user associated with the client session (readonly)                                                  |
+| user-id                    | String      | Jellyfin ID of the user associated with the client session (readonly)                                           |
 | media-stop                 | Switch      | Stop playback: send ON to stop (complements media-control which doesn't have native stop command)               |
 | media-shuffle              | Switch      | Control shuffle mode (ON=random order, OFF=sequential order)                                                    |
 | media-repeat               | String      | Control repeat mode (off=play once, one=repeat item, all=repeat queue)                                          |
@@ -159,6 +161,9 @@ When upgrading an existing setup, change any plain `Number` Items linked to thes
 Plain `Number` Items discard the time unit and cannot use the new display pattern.
 Remove any custom label or state-description pattern to inherit the channel's default time display.
 Seek commands accept time quantities such as `2 min`; commands without a unit are interpreted as seconds.
+
+The user channels reflect the session selected for the client, even when playback is stopped.
+They are set to `NULL` when the session ends or the client times out; if multiple sessions map to the same device, the binding reports the user of the session selected for playback.
 
 ### Image Channels (Dynamic)
 
