@@ -153,12 +153,23 @@ Follow openHAB null-annotation conventions:
 - Add an `@author` tag when creating a new Java source file or making a substantial contribution to an existing Java source file.
 - Do not add an `@author` tag for trivial changes such as formatting, typo fixes, dependency updates, or small mechanical modifications.
 - For a new Java source file, use `@author Real Name - Initial contribution`.
+- For a PR that creates a class or substantially changes an existing class, include a new `@author` entry in the class-level Javadoc for the human contributor. Describe the issue or change contributed; include the issue number when applicable.
 - For a substantial contribution to an existing Java source file, add a new tag using `@author Real Name - Description of contribution`.
 - Keep the contribution description brief but meaningful so it identifies the main contribution without becoming a detailed change log.
 - Append new `@author` tags after existing tags so contributions remain chronological, with the oldest at the top and newest at the bottom.
 - Preserve existing `@author` tags rather than modifying or replacing them to describe later contributions.
 - Use the real human contributor name; do not use AI tools, AI assistant names, GitHub usernames, aliases, placeholder names, or invented identities.
 - Do not guess a contributor's real name; determine it from reliable repository information, Git configuration, commit metadata, or information provided by the user.
+
+Example for a new test class:
+
+```java
+/**
+ * Unit tests for {@link UuidDeserializer}
+ *
+ * @author Patrik Gfeller - Initial contribution
+ */
+```
 
 #### Code Comments
 
