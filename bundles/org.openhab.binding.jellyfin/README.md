@@ -301,3 +301,15 @@ Image imgJellyfinBackdrop { channel="jellyfin:client:exampleServerId:<JELLYFIN_D
 Image imgJellyfinLogo     { channel="jellyfin:client:exampleServerId:<JELLYFIN_DEVICE_ID>:playing-item-image-logo" }
 Image imgJellyfinThumb    { channel="jellyfin:client:exampleServerId:<JELLYFIN_DEVICE_ID>:playing-item-image-thumb" }
 ```
+
+## Test Credentials
+
+In this Windows development environment, the Jellyfin test API key is stored as a Generic Credential named `openhab-addons/jellyfin/test-api-key` in the current user's Windows Credential Manager.
+This entry is local to that Windows account and must be provisioned separately on other machines or accounts.
+Use `cmdkey /list:openhab-addons/jellyfin/test-api-key` to check that the entry exists without displaying its value.
+
+The existing binding tests do not automatically load this credential.
+A credential-aware test launcher can retrieve the `CRED_TYPE_GENERIC` entry using the Windows [`CredReadW` API](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credreadw) and decode its credential blob as UTF-16LE.
+If a test needs an environment variable, provide it only to that test process and remove it afterward.
+Never put the key in Git, command-line arguments, logs, or test artifacts.
+Revoke and replace any key previously committed to Git; removing it from the latest branch does not remove it from history.
